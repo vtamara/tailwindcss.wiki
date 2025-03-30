@@ -121,6 +121,8 @@ Error: Unsupported OS: openbsd, architecture: x64
 ...
 ```
 
+We leave a working example at: https://github.com/vtamara/minvt4/
+
 We reported the problem at https://github.com/tailwindlabs/tailwindcss/issues/17452
 
 
@@ -166,3 +168,5 @@ Will make possible to run the project.  But to include some tailwindcss add to `
    Hello world!
 </h1>
 ```
+
+We leave a working example in the branch `t3`  of the repository we used to report the problem: https://github.com/vtamara/minvt4/tree/t3
