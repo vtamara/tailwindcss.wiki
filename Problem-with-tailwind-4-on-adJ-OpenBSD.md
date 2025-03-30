@@ -60,8 +60,8 @@ We would have to start a next.js project withouth tailwind and after adding post
 # With vite
 
 ```
-npm create vite@latest minv -- --template react
-cd minv
+npm create vite@latest minvt4 -- --template react
+cd minvt4
 ```
 Editing `package.json` to add:
 ```json
