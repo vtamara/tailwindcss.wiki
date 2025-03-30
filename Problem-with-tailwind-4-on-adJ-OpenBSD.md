@@ -59,9 +59,9 @@ We would have to start a next.js project withouth tailwind and after adding post
 
 # With vite
 
-```
-npm create vite@latest minvt4 -- --template react
-cd minvt4
+```sh
+% npm create vite@latest minvt4 -- --template react
+% cd minvt4
 ```
 Editing `package.json` to add:
 ```json
@@ -69,23 +69,23 @@ Editing `package.json` to add:
     "rollup": "npm:@rollup/wasm-node"
   }
 ```
-And then starting the development server with
+Then starting the development server with
+```sh
+% npm install
+% npm run dev
 ```
-npm install
-npm run dev
-```
-And opening in a browser http://localhost:5173/ will work:
+And opening in a browser <http://localhost:5173/> will work:
 
 ![image](https://github.com/user-attachments/assets/5df1d746-3b1e-4db7-9e67-4fcbcc1ca165)
 
-After we stop de server and add tailwindcss by following the instructions of https://tailwindcss.com/docs/installation/using-vite
+After we stop the server and add `tailwindcss` by following the instructions of <https://tailwindcss.com/docs/installation/using-vite>
 
-```
-npm install tailwindcss @tailwindcss/vite
+```sh
+% npm install tailwindcss @tailwindcss/vite
 ```
 
-The we edit `vite.config.js` so it becomes:
-```
+Then we edit `vite.config.js` to make it:
+```js
 import { defineConfig } from 'vite'                                                                                                                             
 import react from '@vitejs/plugin-react'                                                                                                                        
 import tailwindcss from '@tailwindcss/vite'                                                                                                                     
@@ -98,15 +98,15 @@ export default defineConfig({
 })       
 ```
 
-Adding at the beginning  of `src/index.css`:
+Then we add at the beginning  of `src/index.css`:
 
-```
+```css
 @import "tailwindcss";
 ```
 
-And running:
-```
-npm run dev
+And finally running with `` and trying to open http://localhost:
+```sh
+% npm run dev
 ```
 
 will produce the error:
@@ -118,4 +118,50 @@ Error: Unsupported OS: openbsd, architecture: x64
     at Module._compile (node:internal/modules/cjs/loader:1469:14)
     at Module._extensions..js (node:internal/modules/cjs/loader:1548:10)
 ...
+```
+
+We reported the problem at https://github.com/tailwindlabs/tailwindcss/issues/17452
+
+
+## Workaround by downgrading to tailwindcss v3
+
+```sh
+% npm remove @tailwindcss/vite tailwindcss
+```
+
+And then following <https://v3.tailwindcss.com/docs/guides/vite>
+
+```sh
+% npm install -D tailwindcss@3 postcss autoprefixer
+% npx tailwindcss init -p
+```
+Removing the lines added to `vite.config.js`
+
+Editing `tailwind.config.js` to make it:
+```js
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+```
+
+Changing the line added to `src/index.css` for:
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+Will make possible to run the project.  But to include some tailwindcss add to `src/App.jsx` something like:
+```jsx
+<h1 className="text-3xl font-bold underline">
+   Hello world!
+</h1>
 ```
