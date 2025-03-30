@@ -1,3 +1,6 @@
+
+# With next.j
+
 We created a minimal next.js project (called `minpc` in this example) with:
 
  npx create-next-app@latest
@@ -29,3 +32,50 @@ And in the browser:
 
 ![image](https://github.com/user-attachments/assets/dca8ec09-a8ac-4fc5-a19d-ba07f4b2aa2a)
 
+
+Tryin to go back to version 3 of tailwind with:
+
+yarn remove @tailwindcss/postcss
+yarn add postcss
+yarn add tailwindcss@^3
+
+Anyway fails with:
+
+```
+An error occurred in `next/font`.
+
+Error: Cannot find module '@tailwindcss/postcss'
+Require stack:
+- /home/vtamara/comp/tailwindcss/minpc/node_modules/next/dist/build/webpack/config/blocks/css/plugins.js
+- /home/vtamara/comp/tailwindcss/minpc/node_modules/next/dist/build/webpack/config/blocks/css/index.js
+- /home/vtamara/comp/tailwindcss/minpc/node_modules/next/dist/build/webpack/config/index.js
+- /home/vtamara/comp/tailwindcss/minpc/node_modules/next/dist/build/webpack-config.js
+```
+
+
+We would have to start a next.js project withouth tailwind and after adding postcss and tailwind 3.
+
+----
+
+# With vite
+
+```
+npm create vite@latest minv -- --template react
+cd minv
+```
+Editing `package.json` to add:
+```json
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node"
+  }
+```
+And then starting the development server with
+```
+npm install
+npm run dev
+```
+
+
+```
+And then following the instructions of https://tailwindcss.com/docs/installation/using-vite
+```
