@@ -74,8 +74,48 @@ And then starting the development server with
 npm install
 npm run dev
 ```
+And opening in a browser http://localhost:5173/ will work:
 
+![image](https://github.com/user-attachments/assets/5df1d746-3b1e-4db7-9e67-4fcbcc1ca165)
+
+After we add tailwindcss by following the instructions of https://tailwindcss.com/docs/installation/using-vite
 
 ```
-And then following the instructions of https://tailwindcss.com/docs/installation/using-vite
+npm install tailwindcss @tailwindcss/vite
+```
+
+Editing vite.config.js so it becomes:
+```
+import { defineConfig } from 'vite'                                                                                                                             
+import react from '@vitejs/plugin-react'                                                                                                                        
+import tailwindcss from '@tailwindcss/vite'                                                                                                                     
+                                                                                                                                                                
+export default defineConfig({                                                                                                                                   
+  plugins: [                                                                                                                                                    
+    react(),                                                                                                                                                    
+    tailwindcss(),                                                                                                                                              
+  ],                                                                                                                                                            
+})       
+```
+
+Adding at the beginning  of `src/index.css`:
+
+```
+@import "tailwindcss";
+```
+
+And running:
+```
+npm run dev
+```
+
+will produce the error:
+```
+failed to load config from /home/vtamara/comp/tailwindcss/minv/vite.config.js
+error when starting dev server:
+Error: Unsupported OS: openbsd, architecture: x64
+    at Object.<anonymous> (/home/vtamara/comp/tailwindcss/minv/node_modules/@tailwindcss/oxide/index.js:303:11)
+    at Module._compile (node:internal/modules/cjs/loader:1469:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1548:10)
+...
 ```
