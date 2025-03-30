@@ -78,13 +78,13 @@ And opening in a browser http://localhost:5173/ will work:
 
 ![image](https://github.com/user-attachments/assets/5df1d746-3b1e-4db7-9e67-4fcbcc1ca165)
 
-After we add tailwindcss by following the instructions of https://tailwindcss.com/docs/installation/using-vite
+After we stop de server and add tailwindcss by following the instructions of https://tailwindcss.com/docs/installation/using-vite
 
 ```
 npm install tailwindcss @tailwindcss/vite
 ```
 
-Editing vite.config.js so it becomes:
+The we edit `vite.config.js` so it becomes:
 ```
 import { defineConfig } from 'vite'                                                                                                                             
 import react from '@vitejs/plugin-react'                                                                                                                        
