@@ -1,0 +1,31 @@
+We created a minimal next.js project (called `minpc` in this example) with:
+
+ npx create-next-app@latest
+
+And the default configuration
+
+![image](https://github.com/user-attachments/assets/15542799-33c3-43b8-9c1e-f5bcab30cd7d)
+
+
+That configuration uses tailwindcss with postcss.  
+It is possibl to start a development server with 
+```sh
+cd minpc
+yarn dev
+```
+But trying to browser to localhost:3000 will produce in the terminal:
+
+```
+ ○ Compiling / ...                                                             
+ ⨯ app/layout.tsx                                                              
+An error occurred in `next/font`.                                              
+                                                                               
+Error: Unsupported OS: openbsd, architecture: x64                              
+    at Object.<anonymous> (/home/vtamara/comp/tailwindcss/minpc/node_modules/@tailwindcss/oxide/index.js:303:11)
+    at Module._compile (node:internal/modules/cjs/loader:1469:14)                                                     
+```
+
+And in the browser:
+
+![image](https://github.com/user-attachments/assets/dca8ec09-a8ac-4fc5-a19d-ba07f4b2aa2a)
+
