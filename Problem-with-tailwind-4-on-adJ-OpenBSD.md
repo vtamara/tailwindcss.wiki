@@ -1,5 +1,6 @@
+We tested on adJ/OpenBSD 7.6 on amd64.
 
-# With next.j
+# With next.js 15.2.4
 
 We created a minimal next.js project (called `minpc` in this example) with:
 
@@ -57,7 +58,7 @@ We would have to start a next.js project withouth tailwind and after adding post
 
 ----
 
-# With vite
+# With vite 6.2.0
 
 ```sh
 % npm create vite@latest minvt4 -- --template react
